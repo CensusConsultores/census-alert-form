@@ -1,0 +1,68 @@
+---
+// Puente de descarga: censusalert.com/descargar?src=linkedin-john
+// Registra el clic en la analítica propia (panel de Analítica del admin, tipo «cta»)
+// y lleva a la tienda que corresponde al teléfono. En computadora muestra las tres opciones.
+// ?a=ios | android | web fuerza el destino (para enlaces que ya dicen la tienda).
+const API = "https://census-alert-webapp.onrender.com/api/telemetria/evento";
+const IOS = "https://apps.apple.com/us/app/census-alert/id6810873669?l=es-MX";
+const PLAY = "https://play.google.com/store/apps/details?id=ec.com.censusalert.app";
+const WEB = "https://app.censusalert.com";
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="robots" content="noindex" />
+  <title>Descargar Census Alert</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0d0d0d;
+      color: #F0EAD8; font-family: "IBM Plex Sans", system-ui, sans-serif; text-align: center; }
+    main { padding: 32px 24px; max-width: 420px; }
+    h1 { font-weight: 500; font-size: 22px; margin: 0 0 8px; }
+    p { color: #b9b2a0; font-size: 15px; margin: 0 0 24px; }
+    a { display: block; margin: 10px 0; padding: 14px; border-radius: 10px; text-decoration: none;
+      color: #F0EAD8; border: 1px solid rgba(240,234,216,.3); background: rgba(247,244,236,.06); }
+    a:hover { border-color: #c9a227; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Census Alert</h1>
+    <p>Informes de debida diligencia en 2 minutos.</p>
+    <a id="ios" href={IOS}>Descargar en App Store</a>
+    <a id="android" href={PLAY}>Descargar en Google Play</a>
+    <a id="web" href={WEB}>Entrar a app.censusalert.com</a>
+  </main>
+  <script is:inline define:vars={{ API, IOS, PLAY, WEB }}>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var src = (q.get("src") || q.get("utm_source") || "directo").slice(0, 40);
+    var ua = navigator.userAgent || "";
+    var auto = /iPhone|iPad|iPod/i.test(ua) ? "ios" : /Android/i.test(ua) ? "android" : "";
+    var dest = { ios: IOS, android: PLAY, web: WEB };
+    var nombre = { ios: "App Store", android: "Google Play", web: "Web" };
+
+    var registrar = function (a) {
+      var carga = { s: "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+        t: "cta", r: "/descargar", d: ("Descarga · " + src + " → " + nombre[a]).slice(0, 140) };
+      if (document.referrer) carga.ref = document.referrer.slice(0, 300);
+      try {
+        var b = new Blob([JSON.stringify(carga)], { type: "text/plain" });
+        if (navigator.sendBeacon && navigator.sendBeacon(API, b)) return;
+      } catch (e) {}
+      try { fetch(API, { method: "POST", body: JSON.stringify(carga), keepalive: true }); } catch (e) {}
+    };
+
+    var forzado = q.get("a");
+    var a = dest[forzado] ? forzado : auto;
+    if (a) { registrar(a); location.replace(dest[a]); return; }
+
+    // Computadora: se registra la opción que elija.
+    ["ios", "android", "web"].forEach(function (k) {
+      document.getElementById(k).addEventListener("click", function () { registrar(k); });
+    });
+  })();
+  </script>
+</body>
+</html>
