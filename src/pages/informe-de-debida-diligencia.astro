@@ -1,0 +1,109 @@
+---
+// Página de compra (frente B). Ataca la búsqueda con intención de comprar:
+// «informe de debida diligencia», «verificar a una persona antes de contratar».
+// Solo usa cifras de config.js y lo que ya dice la portada: nada inventado.
+import GuiaLayout from "../layouts/GuiaLayout.astro";
+import { FUENTES, INSTITUCIONES, PRECIO_INFORME_DESDE, PRECIO_VIGILANCIA_DESDE } from "../config.js";
+
+const IOS = "https://apps.apple.com/us/app/census-alert/id6810873669?l=es-MX";
+const PLAY = "https://play.google.com/store/apps/details?id=ec.com.censusalert.app";
+const WEB = "https://app.censusalert.com";
+
+const toc = [
+  { id: "que-es",    t: "Qué es el informe de debida diligencia" },
+  { id: "incluye",   t: "Qué revisa el informe" },
+  { id: "cuando",    t: "Cuándo pedirlo" },
+  { id: "como",      t: "Cómo pedirlo" },
+  { id: "precio",    t: "Precio" },
+];
+
+const faq = [
+  {
+    q: "¿Cuánto cuesta un informe de debida diligencia en Census Alert?",
+    a: `Desde US$ ${PRECIO_INFORME_DESDE} + IVA por informe. La vigilancia diaria de un RUC o cédula parte desde US$ ${PRECIO_VIGILANCIA_DESDE} + IVA.`,
+  },
+  {
+    q: "¿Cuánto tarda?",
+    a: "El informe se genera en unos 2 minutos y se entrega en PDF fechado, listo para archivar o adjuntar a un expediente.",
+  },
+  {
+    q: "¿Puedo pedir el informe de una persona natural y de una empresa?",
+    a: "Sí. Se consulta por cédula o por RUC, tanto de personas como de compañías.",
+  },
+  {
+    q: "¿Es legal revisar a alguien sin avisarle?",
+    a: "Consultar fuentes públicas oficiales es legítimo. Lo que tiene reglas es qué haces después con la información: su tratamiento entra en la Ley Orgánica de Protección de Datos Personales.",
+  },
+];
+
+const relacionadas = [
+  { h: "/debida-diligencia", t: "Debida diligencia en Ecuador", d: `Las ${FUENTES} fuentes que hay que revisar` },
+  { h: "/debida-diligencia-de-proveedores", t: "Debida diligencia de proveedores", d: "Cómo homologar sin frenar a compras" },
+  { h: "/consultar-causas-judiciales-ecuador", t: "Consultar causas judiciales", d: "Cómo buscar juicios por cédula o RUC" },
+];
+---
+
+<GuiaLayout
+  title={`Informe de debida diligencia en Ecuador en 2 minutos · desde US$ ${PRECIO_INFORME_DESDE} · Census Alert`}
+  description={`Pide un informe de debida diligencia de una persona o empresa en Ecuador: ${FUENTES} fuentes oficiales en ${INSTITUCIONES} instituciones, en PDF, en 2 minutos. Desde US$ ${PRECIO_INFORME_DESDE} + IVA.`}
+  h1="Informe de debida diligencia de personas y empresas en Ecuador"
+  lead={`Antes de contratar, arrendar, vender a crédito o firmar con un proveedor: un solo informe en PDF con ${FUENTES} fuentes oficiales de ${INSTITUCIONES} instituciones, listo en unos 2 minutos.`}
+  crumb="Informe de debida diligencia"
+  updated="Actualizado en 2026"
+  toc={toc}
+  faq={faq}
+  relacionadas={relacionadas}
+  ctaMensaje="Vengo de la página del informe. Quiero pedir un informe de debida diligencia."
+  ctaTitulo="Pide tu informe ahora"
+  ctaTexto={`Desde US$ ${PRECIO_INFORME_DESDE} + IVA. En la app (App Store y Google Play), en app.censusalert.com o por WhatsApp.`}
+>
+
+  <h2 id="que-es">Qué es el informe de debida diligencia</h2>
+
+  <p>
+    Es la revisión, en fuentes públicas oficiales, de los antecedentes de una
+    persona o empresa antes de hacer negocios con ella. Census Alert consolida
+    esa revisión en un solo PDF fechado, por cédula o por RUC.
+  </p>
+
+  <h2 id="incluye">Qué revisa el informe</h2>
+
+  <p>{FUENTES} consultas en {INSTITUCIONES} instituciones, entre ellas:</p>
+
+  <ul>
+    <li>Deudas y estado del RUC en el <strong>SRI</strong>.</li>
+    <li>Mora patronal en el <strong>IESS</strong>.</li>
+    <li>Procesos judiciales en la <strong>Función Judicial</strong>.</li>
+    <li>Noticias del delito en <strong>Fiscalía</strong>.</li>
+    <li>Información societaria en la <strong>Superintendencia de Compañías</strong>.</li>
+    <li>Inhabilitación en el <strong>SERCOP</strong>.</li>
+    <li>Listas restrictivas internacionales (<strong>OFAC</strong>, <strong>ONU</strong>, <strong>Unión Europea</strong>, <strong>Reino Unido</strong>, <strong>Banco Mundial</strong> y <strong>BID</strong>).</li>
+  </ul>
+
+  <h2 id="cuando">Cuándo pedirlo</h2>
+
+  <ul>
+    <li>Antes de entregar un anticipo o pagar a alguien que no conoces.</li>
+    <li>Antes de arrendar un inmueble o un local.</li>
+    <li>Antes de vender a crédito a un cliente nuevo.</li>
+    <li>Al homologar proveedores o contratar personal.</li>
+    <li>Como parte de la debida diligencia de sujetos obligados ante la UAFE.</li>
+  </ul>
+
+  <h2 id="como">Cómo pedirlo</h2>
+
+  <ol>
+    <li>Descarga Census Alert en <a href={IOS}>App Store</a> o <a href={PLAY}>Google Play</a>, o entra a <a href={WEB}>app.censusalert.com</a>.</li>
+    <li>Escribe la cédula o el RUC.</li>
+    <li>Recibe el informe en PDF en unos 2 minutos.</li>
+  </ol>
+
+  <h2 id="precio">Precio</h2>
+
+  <p>
+    El informe cuesta desde <strong>US$ {PRECIO_INFORME_DESDE} + IVA</strong>.
+    Si necesitas saber cuándo cambia algo, la vigilancia diaria parte desde
+    <strong>US$ {PRECIO_VIGILANCIA_DESDE} + IVA</strong> y avisa el mismo día.
+  </p>
+
+</GuiaLayout>
