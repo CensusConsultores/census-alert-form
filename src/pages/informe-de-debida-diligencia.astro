@@ -3,6 +3,7 @@
 // «informe de debida diligencia», «verificar a una persona antes de contratar».
 // Solo usa cifras de config.js y lo que ya dice la portada: nada inventado.
 import GuiaLayout from "../layouts/GuiaLayout.astro";
+import Tiendas from "../components/Tiendas.astro";
 import { FUENTES, INSTITUCIONES, PRECIO_INFORME_DESDE, PRECIO_VIGILANCIA_DESDE } from "../config.js";
 
 const IOS = "https://apps.apple.com/us/app/census-alert/id6810873669?l=es-MX";
@@ -55,7 +56,7 @@ const relacionadas = [
   relacionadas={relacionadas}
   ctaMensaje="Vengo de la página del informe. Quiero pedir un informe de debida diligencia."
   ctaTitulo="Pide tu informe ahora"
-  ctaTexto={`Desde US$ ${PRECIO_INFORME_DESDE} + IVA. En la app (App Store y Google Play), en app.censusalert.com o por WhatsApp.`}
+  ctaTexto={`Desde US$ ${PRECIO_INFORME_DESDE} + IVA. En la app, en app.censusalert.com o por WhatsApp.`}
 >
 
   <h2 id="que-es">Qué es el informe de debida diligencia</h2>
@@ -93,12 +94,14 @@ const relacionadas = [
   <h2 id="como">Cómo pedirlo</h2>
 
   <ol>
-    <li>Descarga Census Alert en <a href={IOS}>App Store</a> o <a href={PLAY}>Google Play</a>, o entra a <a href={WEB}>app.censusalert.com</a>.</li>
+    <li>Descarga Census Alert o entra a <a href={WEB}>app.censusalert.com</a>.<Tiendas /></li>
     <li>Escribe la cédula o el RUC.</li>
     <li>Recibe el informe en PDF en unos 2 minutos.</li>
   </ol>
 
   <h2 id="precio">Precio</h2>
+
+  <img src="/sello-premio-2026.jpg" alt="1er lugar en Innovación, Premios del Comercio, Cámara de Comercio de Guayaquil. Reconocimiento 2026" width="600" height="383" loading="lazy" style="display:block;width:240px;height:auto;border-radius:6px;margin:8px 0 16px" />
 
   <p>
     El informe cuesta desde <strong>US$ {PRECIO_INFORME_DESDE} + IVA</strong>.

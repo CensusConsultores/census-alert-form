@@ -3,6 +3,7 @@
 // Registra el clic en la analítica propia (panel de Analítica del admin, tipo «cta»)
 // y lleva a la tienda que corresponde al teléfono. En computadora muestra las tres opciones.
 // ?a=ios | android | web fuerza el destino (para enlaces que ya dicen la tienda).
+import Tiendas from "../components/Tiendas.astro";
 const API = "https://census-alert-webapp.onrender.com/api/telemetria/evento";
 const IOS = "https://apps.apple.com/us/app/census-alert/id6810873669?l=es-MX";
 const PLAY = "https://play.google.com/store/apps/details?id=ec.com.censusalert.app";
@@ -28,10 +29,10 @@ const WEB = "https://app.censusalert.com";
 </head>
 <body>
   <main>
+    <img src="/sello-premio-2026.jpg" alt="1er lugar en Innovación, Premios del Comercio, Cámara de Comercio de Guayaquil. Reconocimiento 2026" width="600" height="383" style="width:220px;height:auto;border-radius:6px;margin:0 auto 12px;display:block" />
     <h1>Census Alert</h1>
     <p>Informes de debida diligencia en 2 minutos.</p>
-    <a id="ios" href={IOS}>Descargar en App Store</a>
-    <a id="android" href={PLAY}>Descargar en Google Play</a>
+    <Tiendas idIos="ios" idPlay="android" />
     <a id="web" href={WEB}>Entrar a app.censusalert.com</a>
   </main>
   <script is:inline define:vars={{ API, IOS, PLAY, WEB }}>

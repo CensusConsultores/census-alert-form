@@ -32,6 +32,7 @@ const { portales, ctaComoFunciona } = Astro.props;
   <div class="hg__espacio">
     <section class="hg__fijo">
       <div class="hg__intro">
+        <img src="/sello-premio.jpg" alt="1er lugar en Innovación, Premios del Comercio, Cámara de Comercio de Guayaquil" class="hg__sello" width="600" height="335" />
         <p class="hg__kick">Debida diligencia · Compliance · Ecuador</p>
         <h1 class="hg__h1">Debida diligencia de clientes y proveedores</h1>
         <p class="hg__sub">
@@ -204,6 +205,7 @@ const { portales, ctaComoFunciona } = Astro.props;
     transition: opacity .2s linear, transform .2s linear;
     pointer-events: none;
   }
+  .hg__sello { display: block; width: 170px; height: auto; border-radius: 6px; margin: 0 auto var(--s3); }
   .hg__kick {
     font-size: var(--t0); font-weight: 700; letter-spacing: .16em;
     text-transform: uppercase; color: var(--oro-cl);
