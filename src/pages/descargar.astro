@@ -43,9 +43,11 @@ const WEB = "https://app.censusalert.com";
     var dest = { ios: IOS, android: PLAY, web: WEB };
     var nombre = { ios: "App Store", android: "Google Play", web: "Web" };
 
-    var registrar = function (a) {
-      var carga = { s: "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
-        t: "cta", r: "/descargar", d: ("Descarga · " + src + " → " + nombre[a]).slice(0, 140) };
+    // El servidor descarta un «cta» si antes no llegó el «inicio» de la misma
+    // sesión (web_eventos cuelga de web_sesiones). Por eso van los dos, en orden.
+    var sesion = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    var enviar = function (carga) {
+      carga.s = sesion; carga.r = "/descargar";
       if (document.referrer) carga.ref = document.referrer.slice(0, 300);
       try {
         var b = new Blob([JSON.stringify(carga)], { type: "text/plain" });
@@ -53,10 +55,15 @@ const WEB = "https://app.censusalert.com";
       } catch (e) {}
       try { fetch(API, { method: "POST", body: JSON.stringify(carga), keepalive: true }); } catch (e) {}
     };
+    enviar({ t: "inicio" });
+    var registrar = function (a) {
+      enviar({ t: "cta", d: ("Descarga · " + src + " → " + nombre[a]).slice(0, 140) });
+    };
 
     var forzado = q.get("a");
     var a = dest[forzado] ? forzado : auto;
-    if (a) { registrar(a); location.replace(dest[a]); return; }
+    // Pausa corta: que el «inicio» llegue al servidor antes que el «cta».
+    if (a) { setTimeout(function () { registrar(a); location.replace(dest[a]); }, 400); return; }
 
     // Computadora: se registra la opción que elija.
     ["ios", "android", "web"].forEach(function (k) {
