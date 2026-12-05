@@ -23,7 +23,7 @@ const {
 
 // URL absoluta y sin barra final duplicada. `Astro.site` viene de
 // astro.config.mjs; si faltara, las redes no podrían resolver la imagen.
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, "") || "/", Astro.site);
+const canonical = new URL(Astro.url.pathname, Astro.site);
 const imagenAbs = new URL(imagen, Astro.site);
 ---
 

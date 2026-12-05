@@ -79,18 +79,18 @@ mismos datos, sin introducir información adicional.
 
 - [Portada](https://censusalert.com): qué hace, las dos formas de usarlo y
   la lista completa de fuentes.
-- [Debida diligencia en Ecuador](https://censusalert.com/debida-diligencia):
+- [Debida diligencia en Ecuador](https://censusalert.com/debida-diligencia/):
   qué es, cuándo es obligatoria y las 35 fuentes que hay que revisar.
-- [Debida diligencia de proveedores](https://censusalert.com/debida-diligencia-de-proveedores):
+- [Debida diligencia de proveedores](https://censusalert.com/debida-diligencia-de-proveedores/):
   cómo homologar y vigilar la cadena de suministro.
-- [Compliance y UAFE](https://censusalert.com/compliance-uafe-sujetos-obligados):
+- [Compliance y UAFE](https://censusalert.com/compliance-uafe-sujetos-obligados/):
   qué exige el régimen de prevención a los sujetos obligados.
-- [Consultar deudas del SRI](https://censusalert.com/consultar-deudas-sri-por-ruc):
+- [Consultar deudas del SRI](https://censusalert.com/consultar-deudas-sri-por-ruc/):
   el trámite oficial y cómo leer deuda firme, impugnada y facilidades.
-- [Consultar causas judiciales](https://censusalert.com/consultar-causas-judiciales-ecuador):
+- [Consultar causas judiciales](https://censusalert.com/consultar-causas-judiciales-ecuador/):
   cómo buscar por actor y demandado en la Función Judicial.
-- [Términos y condiciones](https://censusalert.com/terminos-y-condiciones)
-- [Política de tratamiento de datos](https://censusalert.com/tratamiento-de-datos)
+- [Términos y condiciones](https://censusalert.com/terminos-y-condiciones/)
+- [Política de tratamiento de datos](https://censusalert.com/tratamiento-de-datos/)
 
 ## Contacto
 

@@ -11,6 +11,9 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://censusalert.com',
   output: 'static',
+  // Una sola forma de URL (con barra final), igual en canonical, sitemap y enlaces:
+  // Cloudflare Pages sirve /ruta/ y redirige /ruta, y Google no indexaba por la mezcla.
+  trailingSlash: 'always',
   // El formulario se eliminó y todo se atiende por WhatsApp. La ruta se
   // redirige en vez de devolver 404: hay enlaces repartidos —correos,
   // QR impresos, marcadores— y romperlos pierde al cliente en el punto

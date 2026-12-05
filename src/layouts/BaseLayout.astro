@@ -22,7 +22,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, "") || "/", Astro.site);
+const canonical = new URL(Astro.url.pathname, Astro.site);
 const imagenAbs = new URL("/og-census-alert.jpg", Astro.site);
 ---
 

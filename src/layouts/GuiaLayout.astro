@@ -47,7 +47,7 @@ const {
   ctaMensaje, ctaTitulo, ctaTexto,
 } = Astro.props;
 
-const url = new URL(Astro.url.pathname.replace(/\/$/, "") || "/", Astro.site).href;
+const url = new URL(Astro.url.pathname, Astro.site).href;
 const ctaHref = wa(ctaMensaje);
 
 const migas = {
