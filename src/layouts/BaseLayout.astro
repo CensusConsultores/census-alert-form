@@ -1,8 +1,8 @@
 ---
 import "../styles/global.css";
-import Banner from "../components/Banner.astro";
-import Footer from "../components/Footer.astro";
-import LoadingSplash from "../components/LoadingSplash.astro";
+import "../styles/sitio.css";
+import NavSitio from "../components/NavSitio.astro";
+import PieSitio from "../components/PieSitio.astro";
 import Analitica from "../components/Analitica.astro";
 
 interface Props {
@@ -57,14 +57,33 @@ const imagenAbs = new URL("/og-census-alert.jpg", Astro.site);
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0f0f0c" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,200..800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
     <Analitica />
   </head>
-  <body>
-    {showSplash && <LoadingSplash />}
-    <div class={`page-wrap ${wrapClass}`}>
-      <Banner />
-      <slot />
-      <Footer />
-    </div>
+  <body class={`sitio ${wrapClass}`}>
+    <NavSitio />
+    <slot />
+    <PieSitio />
+    <script is:inline>
+      // Barra de progreso de lectura bajo la barra superior.
+      (function () {
+        var bar = document.querySelector(".nav .progreso");
+        var art = document.querySelector(".leer") || document.querySelector("main");
+        if (!bar || !art) return;
+        var pinta = function () {
+          var r = art.getBoundingClientRect();
+          var p = Math.min(1, Math.max(0, (innerHeight * 0.35 - r.top) / Math.max(1, r.height - innerHeight * 0.5)));
+          bar.style.setProperty("--p", p);
+        };
+        addEventListener("scroll", pinta, { passive: true });
+        addEventListener("resize", pinta);
+        pinta();
+      })();
+    </script>
   </body>
 </html>

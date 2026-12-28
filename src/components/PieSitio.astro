@@ -1,0 +1,8 @@
+---
+// Pie de las páginas internas: el mismo de la portada (src/landing/pie.html).
+import pie from "../landing/pie.html?raw";
+---
+<Fragment set:html={pie} />
+<script is:inline>
+  document.querySelectorAll("[data-anio]").forEach(function (e) { e.textContent = new Date().getFullYear(); });
+</script>

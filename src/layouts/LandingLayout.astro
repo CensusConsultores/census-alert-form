@@ -1,6 +1,5 @@
 ---
 import "../styles/global.css";
-import LoadingSplash from "../components/LoadingSplash.astro";
 import Analitica from "../components/Analitica.astro";
 
 interface Props {
@@ -137,50 +136,17 @@ const imagenAbs = new URL(imagen, Astro.site);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Petrona:ital,wght@0,300..600;1,300..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,200..800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=JetBrains+Mono:wght@500;700&display=swap"
       rel="stylesheet"
     />
     <Analitica />
   </head>
   <body class="landing-body">
-    <LoadingSplash />
     <slot />
   </body>
 </html>
 
 <style is:global>
-  .landing-body {
-    background: #0f0f0c;
-    color: #f0ead8;
-    font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
-    line-height: 1.6;
-    margin: 0;
-    padding: 0;
-  }
-
-  /* Override page-wrap for landing — full width */
-  .landing-body .page-wrap {
-    max-width: none;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  /* Landing tokens */
-  :root {
-    --l-bg:          #0f0f0c;
-    --l-surface:     #171712;
-    --l-surface-2:   #1e1d16;
-    --l-border:      rgba(201,168,76,0.18);
-    --l-gold:        #C9A84C;
-    --l-gold-lite:   #e0c46a;
-    --l-gold-dark:   #8B6914;
-    --l-gold-dim:    rgba(201,168,76,0.12);
-    --l-text:        #f0ead8;
-    --l-muted:       #9e9580;
-    --l-radius:      8px;
-    --l-max:         1200px;
-    --grad-gold:     linear-gradient(135deg, #e0c46a 0%, #C9A84C 45%, #a07c28 100%);
-    --grad-gold-h:   linear-gradient(135deg, #eecf7a 0%, #d4af37 45%, #b08030 100%);
-    --shadow-gold:   0 0 24px rgba(201,168,76,0.20);
-  }
+  /* La portada trae sus propios estilos (src/styles/landing.css). */
+  .landing-body { margin: 0; padding: 0; background: #0b0b0a; }
 </style>

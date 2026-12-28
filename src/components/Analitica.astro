@@ -29,6 +29,19 @@ const API = "https://census-alert-webapp.onrender.com/api/telemetria/evento";
     if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
   } catch (e) {}
 
+  // Solo el sitio publicado cuenta. Sin esto, cada prueba en local o en una
+  // vista previa se registraba como visita real en el panel.
+  if (!/^(www\.)?censusalert\.com$/.test(location.hostname)) return;
+
+  // El script vive en el <head>: corre antes de que exista el cuerpo. Lo que
+  // busca elementos de la página (secciones, preguntas) espera a que estén;
+  // antes no los encontraba y esos dos bloques del panel nunca registraron
+  // nada.
+  var alListo = function (fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  };
+
   var sesion;
   try {
     sesion = sessionStorage.getItem("ca_s");
@@ -92,26 +105,38 @@ const API = "https://census-alert-webapp.onrender.com/api/telemetria/evento";
 
   // 2 · Qué secciones miró de verdad: 40 % visible, una sola vez.
   var secciones = {
-    cuando: "Cuándo sirve",
-    recibes: "Qué recibes",
+    // Portada nueva (dic-2026)
+    inicio: "Inicio",
+    como: "Cómo funciona",
+    fuentes: "Qué se busca",
     servicios: "Servicios",
     precios: "Precios",
-    faq: "Preguntas frecuentes"
+    reconocimiento: "Reconocimiento",
+    faq: "Preguntas frecuentes",
+    contacto: "Cierre",
+    // Portada anterior: se dejan por si alguna página aún los usa.
+    cuando: "Cuándo sirve",
+    recibes: "Qué recibes"
   };
-  if (window.IntersectionObserver) {
+  // Solo en la portada: las guías tienen títulos con el mismo id
+  // («cuando», «fuentes») y se contaban como secciones de la portada.
+  if (window.IntersectionObserver && location.pathname === "/") alListo(function () {
     var io = new IntersectionObserver(function (entradas) {
       for (var i = 0; i < entradas.length; i++) {
         var e = entradas[i];
-        if (e.isIntersecting && unaVez("sec:" + e.target.id)) {
+        // Una sección más alta que la pantalla nunca llega al 40 % de sí
+        // misma: también cuenta si ocupa el 40 % de lo que se ve.
+        var vista = e.intersectionRatio >= 0.4 || e.intersectionRect.height >= innerHeight * 0.4;
+        if (e.isIntersecting && vista && unaVez("sec:" + e.target.id)) {
           enviar("seccion", secciones[e.target.id] || e.target.id);
         }
       }
-    }, { threshold: 0.4 });
+    }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.6, 0.8, 1] });
     Object.keys(secciones).forEach(function (id) {
       var el = document.getElementById(id);
       if (el) io.observe(el);
     });
-  }
+  });
 
   // 3 · Acordeón «Qué recibes» y botones de WhatsApp, en un solo oyente.
   var pantallas = {
@@ -144,17 +169,19 @@ const API = "https://census-alert-webapp.onrender.com/api/telemetria/evento";
   });
 
   // 4 · Qué pregunta abrió. Dice qué le preocupa antes de escribirnos.
-  var faqs = document.querySelectorAll("details.faq__item");
+  alListo(function () {
+  var faqs = document.querySelectorAll("details.faq__item, details.guia__q");
   for (var j = 0; j < faqs.length; j++) {
     (function (d) {
       d.addEventListener("toggle", function () {
         if (!d.open) return;
         var s = d.querySelector("summary");
         var q = (s && s.textContent ? s.textContent : "").trim().slice(0, 140);
-        if (q) enviar("pregunta", q);
+        if (q && unaVez("faq:" + q)) enviar("pregunta", q);
       });
     })(faqs[j]);
   }
+  });
 
   // 5 · Cuánto se quedó, en rangos.
   var t0 = Date.now();
