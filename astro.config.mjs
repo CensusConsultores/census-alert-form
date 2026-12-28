@@ -22,5 +22,8 @@ export default defineConfig({
     '/formulario': 'https://wa.me/593978863448?text=' +
       encodeURIComponent('Hola, les escribo desde censusalert.com. Quisiera información sobre Census Alert.'),
   },
-  integrations: [sitemap()],
+  // Fuera del sitemap lo que lleva noindex (descargar) y las pruebas: si el
+  // sitemap pide indexar una página que dice noindex, Search Console lo marca
+  // como conflicto.
+  integrations: [sitemap({ filter: (u) => !/\/(descargar|prueba-3d)\/$/.test(u) })],
 });
