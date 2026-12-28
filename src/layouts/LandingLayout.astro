@@ -31,10 +31,8 @@ const imagenAbs = new URL(imagen, Astro.site);
 <html lang="es">
   <head>
     <!-- Entrada animada: oculta los elementos antes de pintar; si landing.js no carga en 3 s, se muestran igual.
-         El héroe espera a que estén las fuentes (fx-ok) para no animarse con la letra de reserva; tope 1,5 s. -->
-    <script is:inline>(function(){var r=document.documentElement;try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}r.classList.add('rv-on');var ok=function(){r.classList.add('fx-ok')};
-      try{Promise.race([Promise.all([document.fonts.load('800 46px Saira'),document.fonts.load('400 16px "Nunito Sans"')]),new Promise(function(x){setTimeout(x,1500)})]).then(ok,ok)}catch(e){ok()}
-      setTimeout(function(){if(!window.__rvListo)r.classList.remove('rv-on')},3000);})();</script>
+         El héroe NO depende de esto: se anima solo con CSS. -->
+    <script is:inline>(function(){var r=document.documentElement;try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}r.classList.add('rv-on');setTimeout(function(){if(!window.__rvListo)r.classList.remove('rv-on')},3000);})();</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
