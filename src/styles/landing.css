@@ -613,3 +613,7 @@ body{background:#050402}
 
 /* Celular: el buscador ocupa el mismo ancho que la tarjeta del premio (28-dic). */
 @media(max-width:760px){.demo{max-width:none;justify-self:stretch}}
+
+/* Celular: «Pedir mi informe» en la misma línea que el temporizador, a la derecha, para no tapar el PDF (28-dic). */
+@media(max-width:760px){.cta{top:214px;left:auto;right:18px}}
+@media(max-width:380px){.cta .btn{padding-left:14px;padding-right:14px;letter-spacing:.07em}}
