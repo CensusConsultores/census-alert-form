@@ -14,7 +14,7 @@
   mini.classList.add('on');await w(2600);av.classList.add('on');await w(3800);ciclo()}
  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();ciclo()}},{threshold:.3}).observe(hx);})();
 
-const ROBOT="/landing/robot-4c32ff.png";document.querySelectorAll('img[data-r]').forEach(i=>i.src=ROBOT);
+const ROBOT="/landing/robot-4c32ff.webp";document.querySelectorAll('img[data-r]').forEach(i=>i.src=ROBOT);
 const GRUPOS=[['Tributario','SRI · SENAE · Municipios','DEUDA','mal'],['Societario','Supercías · SEPS','SIN NOVEDAD','ok'],['Judicial','SATJE · Insolvencias','2 CAUSAS','mal'],['Penal','Fiscalía · Resoluciones COIP','LIMPIO','ok'],['Laboral','IESS · Ministerio del Trabajo','SIN MORA','ok'],['Tránsito','ANT · ATM Guayaquil','1 MULTA','mal'],['Listas','OFAC · ONU · UE · Reino Unido','LIMPIO','ok'],['Reputación','Prensa · PEP','LIMPIO','ok']];
 const FILAS=[['SRI','Deudas tributarias','Deuda vigente','$12.150,00','r'],['SATJE','Causas judiciales','Causas registradas','2 causas','r'],['ANT','Multas nacionales','Multa pendiente','$330,50','r'],['Supercías','Ficha societaria','Sin participaciones','Sin registros','a'],['IESS','Mora patronal','Sin mora','Sin deudas',''],['Fiscalía','Noticias del delito','Sin novedades','Sin denuncias',''],['Función Judicial','Materia penal','Sin resoluciones','Sin procesos',''],['OFAC','Sanciones de EE.UU.','Sin coincidencias','—',''],['ONU','Lista consolidada','Sin coincidencias','—',''],['Prensa','Medios ecuatorianos','Sin menciones adversas','—','']];
 const CAP=[['01 · LA CÉDULA','Empieza con <span>una cédula</span>','Escribe la cédula o el RUC de tu contraparte. Nada más.'],
@@ -57,7 +57,7 @@ document.querySelectorAll('.vista button').forEach(b=>b.addEventListener('click'
 
 ;
 
-const ICON_SRC="/landing/icon-src-d71506.png";document.querySelectorAll('img[data-icon]').forEach(i=>i.src=ICON_SRC);
+const ICON_SRC="/landing/icon-src-d71506.webp";document.querySelectorAll('img[data-icon]').forEach(i=>i.src=ICON_SRC);
 document.querySelectorAll('[data-anio]').forEach(e=>e.textContent=new Date().getFullYear());
 const nav=document.querySelector('[data-nav]');const solida=()=>nav.classList.toggle('solida',scrollY>40);addEventListener('scroll',solida,{passive:true});solida();
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('ve')}),{threshold:.25});document.querySelectorAll('.foto').forEach(f=>io2.observe(f));

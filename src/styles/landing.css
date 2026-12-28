@@ -1,8 +1,9 @@
 /* Neutraliza lo que global.css impone a todo el sitio: la portada se diseñó con los valores por defecto. */
 body{line-height:normal}
 img{display:inline;max-width:100%}
+img[width][height]{height:auto}
 
-:root{--marca:url("/landing/marca-42e066.png");--grano:url("/landing/grano-f551b7.jpg");--oro-c:#ffe08a;--marfil:#fcfaf5;--cafe:#2a2311;--t2:#5e5440;--borde:#e0d7c3;color-scheme:light}
+:root{--marca:url("/landing/marca-42e066.webp");--grano:url("/landing/grano-f551b7.webp");--oro-c:#ffe08a;--marfil:#fcfaf5;--cafe:#2a2311;--t2:#5e5440;--borde:#e0d7c3;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:#e3dccb;color:var(--cafe);font-family:'Nunito Sans',system-ui,sans-serif}
 .envol{padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -324,7 +325,7 @@ body{background:#050402}
 .pie a{color:rgba(255,255,255,.6)}
 @media(max-width:760px){.pie .cont{flex-direction:column;align-items:center;text-align:center}}
 
-:root{--f-q-pagar:url("/landing/f-q-pagar-f63463.jpg");--f-q-juicios:url("/landing/f-q-juicios-6c320c.jpg");--f-q-quien:url("/landing/f-q-quien-580a07.jpg");--f-q-lista:url("/landing/f-q-lista-20ab7b.jpg");--f-forma-informe:url("/landing/f-forma-informe-8d12a8.jpg");--f-forma-monitoreo-final:url("/landing/f-forma-monitoreo-final-d031b0.jpg");--f-recibe-correo-final:url("/landing/f-recibe-correo-final-8772a0.jpg");--f-recibe-informe-final:url("/landing/f-recibe-informe-final-0f8e15.jpg")}
+:root{--f-q-pagar:url("/landing/f-q-pagar-f63463.webp");--f-q-juicios:url("/landing/f-q-juicios-6c320c.webp");--f-q-quien:url("/landing/f-q-quien-580a07.webp");--f-q-lista:url("/landing/f-q-lista-20ab7b.webp");--f-forma-informe:url("/landing/f-forma-informe-8d12a8.webp");--f-forma-monitoreo-final:url("/landing/f-forma-monitoreo-final-d031b0.webp");--f-recibe-correo-final:url("/landing/f-recibe-correo-final-8772a0.webp");--f-recibe-informe-final:url("/landing/f-recibe-informe-final-0f8e15.webp")}
 .foto{position:relative;overflow:hidden;border-radius:16px;background:#0b0803}
 .foto i{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.08);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
 .foto.ve i{transform:scale(1)}

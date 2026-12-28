@@ -1,5 +1,5 @@
 /* Páginas internas (guías, legales, 404): barra y pie de la portada y lectura tipo documentación. */
-body.sitio{--grano:url("/landing/grano-f551b7.jpg");--marca:url("/landing/marca-42e066.png");color-scheme:light}
+body.sitio{--grano:url("/landing/grano-f551b7.webp");--marca:url("/landing/marca-42e066.webp");color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-padding-top:100px}
 body.sitio{margin:0;background:#f5efe1;color:#2a2311;font-family:'Nunito Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
