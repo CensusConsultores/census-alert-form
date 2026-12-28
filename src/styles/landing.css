@@ -311,7 +311,7 @@ body{background:#050402}
 .faq details{border-bottom:1px solid #e0d7c3;padding:18px 0}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-weight:700;font-size:17px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-family:Saira;font-weight:800;color:#8a6d1f;font-size:22px;line-height:1;transition:transform .2s}
+.faq summary::after{content:"+";font-family:Saira;font-weight:800;color:#8a6d1f;font-size:22px;line-height:1;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq p{color:#5e5440;line-height:1.65;margin:12px 0 0;font-size:15px}
 /* cierre y pie */
@@ -630,3 +630,7 @@ body{background:#050402}
 html{background:#0b0b0a}
 body.landing-body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:3px;background:#0b0b0a;z-index:2147483000;pointer-events:none}
 
+
+/* Preguntas frecuentes: se abren y cierran deslizando (landing.js anima la altura). */
+.faq details.cierra summary::after{transform:none}
+.faq details.anima{overflow:hidden}

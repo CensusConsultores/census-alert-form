@@ -106,3 +106,25 @@ document.addEventListener('click',(ev)=>{const a=ev.target.closest&&ev.target.cl
  const fs=parseFloat(getComputedStyle(g.querySelector('.pista-p span')).fontSize)||60;
  const objetivo=Math.min(48,Math.ceil(g.offsetHeight/(fs*1.6)));
  for(let i=0;g.children.length<objetivo;i++)g.appendChild(base[i%base.length].cloneNode(true));})();
+
+// ── Preguntas frecuentes: apertura y cierre suaves (altura + fundido de la respuesta).
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ document.querySelectorAll('.faq details').forEach(d=>{const s=d.querySelector('summary');if(!s)return;let an=null;
+  const fin=()=>{d.classList.remove('anima','cierra');d.style.height='';an=null;};
+  s.addEventListener('click',e=>{e.preventDefault();
+   const desde=d.offsetHeight;if(an){an.cancel();}
+   if(!d.open||d.classList.contains('cierra')){
+     d.classList.remove('cierra');d.open=true;const hasta=d.scrollHeight+ (d.offsetHeight-d.clientHeight);
+     d.classList.add('anima');
+     an=d.animate([{height:desde+'px'},{height:hasta+'px'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'});
+     const r=[...d.children].filter(x=>x!==s);r.forEach(x=>x.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:380,delay:60,easing:'ease-out',fill:'backwards'}));
+     an.onfinish=fin;an.oncancel=null;
+   }else{
+     d.classList.add('anima','cierra');
+     const cs=getComputedStyle(d);const hasta=s.offsetHeight+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+parseFloat(cs.borderBottomWidth||0);
+     an=d.animate([{height:desde+'px'},{height:hasta+'px'}],{duration:280,easing:'cubic-bezier(.4,0,.2,1)'});
+     an.onfinish=()=>{d.open=false;fin();};
+   }
+  });
+ });
+})();
