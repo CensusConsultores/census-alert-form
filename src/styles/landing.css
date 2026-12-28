@@ -595,3 +595,21 @@ body{background:#050402}
 .pie-link:hover i,.pie-link:focus-visible i{width:18px!important;margin-left:8px!important}
 .leer .volver:hover i,.leer .volver:focus-visible i{width:18px!important;margin-right:8px!important}
 @media(hover:none){.pie-link i{width:18px!important;margin-left:8px!important}.leer .volver i{width:18px!important;margin-right:8px!important}}
+
+/* ── Entrada de los elementos (28-dic) ─────────────────────────────────
+   Aparecen al entrar en la ventana, de transparentes a visibles subiendo un
+   poco, y una sola vez: después quedan quietos (no se deshacen al volver a
+   subir). Solo con JS activo (clase rv-on en <html>); con «reducir
+   movimiento» se ven directo. Usa animation + translate para no pisar los
+   transform/transition propios (hover de precios). */
+.rv-on :is(.hx-t,.hx-s,.hx-acc,.hx-premio,.demo,
+  .sec .kick,.sec .st,.sec .ss,.pq,.forma,.pc,.nota-p2,.reco>div,.faq__item,.cierre .acc){opacity:0}
+.rv-on .rv-vis{animation:rvEntra .9s cubic-bezier(.16,1,.3,1) var(--rv-d,0ms) both}
+@keyframes rvEntra{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){
+  .rv-on :is(.hx-t,.hx-s,.hx-acc,.hx-premio,.demo,.sec .kick,.sec .st,.sec .ss,.pq,.forma,.pc,.nota-p2,.reco>div,.faq__item,.cierre .acc){opacity:1}
+  .rv-on .rv-vis{animation:none}
+}
+
+/* Celular: el buscador ocupa el mismo ancho que la tarjeta del premio (28-dic). */
+@media(max-width:760px){.demo{max-width:none;justify-self:stretch}}

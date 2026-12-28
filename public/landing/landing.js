@@ -61,3 +61,17 @@ const ICON_SRC="/landing/icon-src-d71506.webp";document.querySelectorAll('img[da
 document.querySelectorAll('[data-anio]').forEach(e=>e.textContent=new Date().getFullYear());
 const nav=document.querySelector('[data-nav]');const solida=()=>nav.classList.toggle('solida',scrollY>40);addEventListener('scroll',solida,{passive:true});solida();
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('ve')}),{threshold:.25});document.querySelectorAll('.foto').forEach(f=>io2.observe(f));
+
+// ── Entrada de los elementos: una sola vez, al entrar en la ventana.
+// Los que entran juntos aparecen en orden, uno tras otro.
+(()=>{const raiz=document.documentElement;window.__rvListo=true;
+ const SEL='.hx-t,.hx-s,.hx-acc,.hx-premio,.demo,.sec .kick,.sec .st,.sec .ss,.pq,.forma,.pc,.nota-p2,.reco>div,.faq__item,.cierre .acc';
+ const els=[...document.querySelectorAll(SEL)];
+ if(!('IntersectionObserver' in window)){raiz.classList.remove('rv-on');return;}
+ const io=new IntersectionObserver((ents)=>{
+   const nuevos=ents.filter(e=>e.isIntersecting).map(e=>e.target)
+     .sort((a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
+   nuevos.forEach((el,i)=>{el.style.setProperty('--rv-d',Math.min(i*110,770)+'ms');el.classList.add('rv-vis');io.unobserve(el);});
+ },{threshold:0.12,rootMargin:'0px 0px -6% 0px'});
+ els.forEach(el=>io.observe(el));
+})();
