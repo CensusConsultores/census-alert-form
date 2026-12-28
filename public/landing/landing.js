@@ -99,3 +99,10 @@ document.addEventListener('click',(ev)=>{const a=ev.target.closest&&ev.target.cl
  const ir=()=>{if(movio)return;const s=p.id&&document.getElementById(p.id);scrollTo({top:s?s.getBoundingClientRect().top+scrollY+p.dy:p.dy,behavior:'instant'})};
  ir();(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(ir);addEventListener('load',ir,{once:true});
 })();
+
+// ── Fondo de portales: en celular la sección es el doble de alta y las 13 filas
+// quedaban muy separadas. Se repiten filas hasta la misma densidad que en pantalla grande.
+(()=>{const g=document.querySelector('.portales-fondo .giro');if(!g)return;const base=[...g.children];
+ const fs=parseFloat(getComputedStyle(g.querySelector('.pista-p span')).fontSize)||60;
+ const objetivo=Math.min(48,Math.ceil(g.offsetHeight/(fs*1.6)));
+ for(let i=0;g.children.length<objetivo;i++)g.appendChild(base[i%base.length].cloneNode(true));})();

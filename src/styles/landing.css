@@ -629,3 +629,4 @@ body{background:#050402}
    franja fija oscura pegada abajo (queda detrás de la barra). */
 html{background:#0b0b0a}
 body.landing-body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:3px;background:#0b0b0a;z-index:2147483000;pointer-events:none}
+
