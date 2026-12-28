@@ -634,3 +634,7 @@ body.landing-body::after{content:"";position:fixed;left:0;right:0;bottom:0;heigh
 /* Preguntas frecuentes: se abren y cierran deslizando (landing.js anima la altura). */
 .faq details.cierra summary::after{transform:none}
 .faq details.anima{overflow:hidden}
+
+/* Escritorio: la notificación del héroe tapaba las últimas filas del informe y su
+   título dorado quedaba sobre el blanco (28-dic). Ahora empieza debajo del informe. */
+@media(min-width:761px){.aviso2{bottom:-108px}}
