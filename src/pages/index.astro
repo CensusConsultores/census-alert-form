@@ -8,6 +8,10 @@
 import LandingLayout from "../layouts/LandingLayout.astro";
 import "../styles/landing.css";
 import cuerpo from "../landing/cuerpo.html?raw";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+// Versión del script según su contenido: al cambiarlo, el navegador baja el nuevo (no el guardado 4 h).
+const vJs = createHash("sha1").update(readFileSync("public/landing/landing.js")).digest("hex").slice(0, 8);
 
 // FAQPage para Google, sacado de las mismas preguntas que se ven en la
 // portada: así nunca se desalinean (la portada anterior lo declaraba igual).
@@ -27,6 +31,6 @@ const faqLd = {
 
 <LandingLayout>
   <Fragment set:html={cuerpo} />
-  <script is:inline src="/landing/landing.js" defer></script>
+  <script is:inline src={`/landing/landing.js?v=${vJs}`} defer></script>
   {faq.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
 </LandingLayout>

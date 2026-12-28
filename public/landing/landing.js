@@ -65,13 +65,37 @@ const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targ
 // ── Entrada de los elementos: una sola vez, al entrar en la ventana.
 // Los que entran juntos aparecen en orden, uno tras otro.
 (()=>{const raiz=document.documentElement;window.__rvListo=true;
- const SEL='.hx-t,.hx-s,.hx-acc,.hx-premio,.demo,.sec .kick,.sec .st,.sec .ss,.pq,.forma,.pc,.nota-p2,.reco>div,.faq__item,.cierre .acc';
+ const SEL='.sec .kick,.sec .st,.sec .ss,.pq,.forma,.pc,.nota-p2,.reco>div,.faq__item,.cierre .acc';
  const els=[...document.querySelectorAll(SEL)];
  if(!('IntersectionObserver' in window)){raiz.classList.remove('rv-on');return;}
  const io=new IntersectionObserver((ents)=>{
    const nuevos=ents.filter(e=>e.isIntersecting).map(e=>e.target)
      .sort((a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
-   nuevos.forEach((el,i)=>{el.style.setProperty('--rv-d',Math.min(i*110,770)+'ms');el.classList.add('rv-vis');io.unobserve(el);});
- },{threshold:0.12,rootMargin:'0px 0px -6% 0px'});
+   nuevos.forEach((el,i)=>{el.style.setProperty('--rv-d',Math.min(i*80,320)+'ms');el.classList.add('rv-vis');io.unobserve(el);});
+ },{threshold:0,rootMargin:'0px 0px 8% 0px'});
  els.forEach(el=>io.observe(el));
+})();
+
+// ── Fondo de portales: pausado fuera de la vista.
+(()=>{const f=document.querySelector('.portales-fondo');if(!f||!('IntersectionObserver' in window))return;
+ new IntersectionObserver(([e])=>f.classList.toggle('quieto',!e.isIntersecting)).observe(f);})();
+
+// ── Desplazamiento suave solo al pulsar enlaces a secciones de esta página.
+document.addEventListener('click',(ev)=>{const a=ev.target.closest&&ev.target.closest('a[href^="#"],a[href^="/#"]');if(!a)return;
+ const id=a.getAttribute('href').split('#')[1];const d=id&&document.getElementById(id);if(!d)return;
+ ev.preventDefault();d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'','#'+id);});
+
+// ── Al recargar (o volver atrás), regresar a la misma sección y distancia, de golpe.
+// El navegador lo hacía en píxeles antes de que la página se acomodara y caía en otro lado.
+(()=>{const K='ca-pos';
+ const secciones=()=>[...document.querySelectorAll('section[id]')];
+ addEventListener('pagehide',()=>{let ref=null,top=0;for(const s of secciones()){const t=s.getBoundingClientRect().top+scrollY;if(t<=scrollY+1){ref=s;top=t;}}
+   try{sessionStorage.setItem(K,JSON.stringify({id:ref?ref.id:'',dy:ref?scrollY-top:scrollY}))}catch(e){}});
+ let tipo='navigate';try{tipo=performance.getEntriesByType('navigation')[0].type}catch(e){}
+ let p=null;try{p=JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){}
+ if(location.hash){const d=document.getElementById(location.hash.slice(1));if(d)d.scrollIntoView();return;}
+ if(!p||(tipo!=='reload'&&tipo!=='back_forward')){scrollTo(0,0);return;}
+ let movio=false;['wheel','touchstart','keydown','mousedown'].forEach(t=>addEventListener(t,()=>{movio=true},{once:true,passive:true}));
+ const ir=()=>{if(movio)return;const s=p.id&&document.getElementById(p.id);scrollTo({top:s?s.getBoundingClientRect().top+scrollY+p.dy:p.dy,behavior:'instant'})};
+ ir();(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(ir);addEventListener('load',ir,{once:true});
 })();
