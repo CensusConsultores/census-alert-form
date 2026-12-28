@@ -18,7 +18,7 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;font-family:Saira,sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#14120b!important;text-decoration:none;padding:12px 18px;border-radius:10px;background:linear-gradient(180deg,#d9be62,#b39432);box-shadow:0 10px 30px rgba(214,170,70,.3)}
 .nav .wa{display:none;color:#fff!important;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 15px}
 .progreso{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#c9a84c,#ffe08a)}
-@media(max-width:760px){.nav{padding:15px 16px}.nav .letras{width:118px}.nav-rob{display:none}.nav nav a:not(.wa){display:none}.nav .wa{display:inline-block}}
+@media(max-width:760px){.nav{padding:15px 16px}.nav .letras{width:118px}.nav-rob{width:26px}.nav nav a:not(.wa){display:none}.nav .wa{display:inline-block}}
 
 /* guía: estilo documentación, claro y simple */
 body.sitio{background:#ffffff;color:#1f1f1f;line-height:normal}

@@ -444,7 +444,7 @@ body{background:#050402}
 .nav .wa{display:none}
 .nav a:focus{outline:none}
 .nav a:focus-visible{outline:2px solid #ffe08a;outline-offset:4px}
-@media(max-width:760px){.nav-rob{display:none}.nav .ing:not(.wa){display:none!important}.nav .wa{display:inline-block}}
+@media(max-width:760px){.nav-rob{width:26px}.nav .ing:not(.wa){display:none!important}.nav .wa{display:inline-block}}
 
 /* tarjetas «¿Qué se busca?»: un portal por línea y qué se revisa en él */
 .pq-l{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column}
