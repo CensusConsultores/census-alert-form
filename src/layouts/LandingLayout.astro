@@ -16,8 +16,8 @@ const {
   title = "Debida diligencia y compliance en Ecuador · Census Alert",
   // Bajo los 160 caracteres: Google corta ahí y la frase debe cerrar sola.
   description =
-    "Debida diligencia de clientes, proveedores y contrapartes en Ecuador. 35 fuentes oficiales en 24 instituciones: SRI, IESS, Función Judicial, Supercías, OFAC. Desde US$ 2,99.",
-  imagen = "/og-census-alert.jpg",
+    "Debida diligencia de clientes y proveedores en Ecuador: más de 30 portales oficiales, un informe en PDF y vigilancia diaria de tu contraparte.",
+  imagen = "/og-census-alert-2026.jpg",
   noindex = false,
 } = Astro.props;
 
@@ -30,11 +30,11 @@ const imagenAbs = new URL(imagen, Astro.site);
 <!doctype html>
 <html lang="es">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Entrada animada: oculta los elementos antes de pintar; si landing.js no carga en 3 s, se muestran igual.
          El héroe NO depende de esto: se anima solo con CSS. -->
     <script is:inline>(function(){var r=document.documentElement;try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}r.classList.add('rv-on');setTimeout(function(){if(!window.__rvListo)r.classList.remove('rv-on')},3000);})();</script>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
 
     <title>{title}</title>
@@ -57,14 +57,14 @@ const imagenAbs = new URL(imagen, Astro.site);
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Census Alert — monitoreo integral 360° de portales públicos del Ecuador" />
+    <meta property="og:image:alt" content="Census Alert: debida diligencia de clientes y proveedores en Ecuador" />
 
     {/* ── X / Twitter ─────────────────────────────────────────────── */}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imagenAbs} />
-    <meta name="twitter:image:alt" content="Census Alert — monitoreo integral 360°" />
+    <meta name="twitter:image:alt" content="Census Alert: debida diligencia de clientes y proveedores en Ecuador" />
 
     {/* ── Iconos ───────────────────────────────────────────────────
         El anterior era un PNG de 4096×4096 y 237 KB para un icono de
@@ -91,7 +91,7 @@ const imagenAbs = new URL(imagen, Astro.site);
           "legalName": "Census Consultores · Asesores Legales y Tributarios",
           "url": "https://censusalert.com",
           "logo": "https://censusalert.com/icon-512.png",
-          "image": "https://censusalert.com/og-census-alert.jpg",
+          "image": "https://censusalert.com/og-census-alert-2026.jpg",
           "email": "info@censusconsultores.com.ec",
           "areaServed": { "@type": "Country", "name": "Ecuador" },
           "address": { "@type": "PostalAddress", "addressCountry": "EC" },
