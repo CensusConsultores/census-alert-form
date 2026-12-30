@@ -63,7 +63,12 @@ const API = "https://census-alert-webapp.onrender.com/api/telemetria/evento";
     };
     if (detalle) carga.d = String(detalle).slice(0, 140);
     if (typeof valor === "number") carga.v = valor;
-    if (tipo === "inicio" && document.referrer) carga.ref = document.referrer.slice(0, 300);
+    if (tipo === "inicio") {
+      // QR y enlaces del libro de memorias: no mandan referente; van como origen propio.
+      var src = new URLSearchParams(location.search).get("src") || "";
+      if (/^libro-(qr|clic)$/.test(src)) carga.ref = "https://" + src;
+      else if (document.referrer) carga.ref = document.referrer.slice(0, 300);
+    }
 
     try {
       var cuerpo = new Blob([JSON.stringify(carga)], { type: "text/plain" });
