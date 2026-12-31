@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import "../styles/fuentes.css";
 import Analitica from "../components/Analitica.astro";
+import AvisoCookies from "../components/AvisoCookies.astro";
 
 interface Props {
   title?: string;
@@ -140,6 +141,7 @@ const imagenAbs = new URL(imagen, Astro.site);
     <link rel="preload" href="/fuentes/saira-latin-0f8d04.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fuentes/nunito-sans-latin-d381ea.woff2" as="font" type="font/woff2" crossorigin />
     <Analitica />
+    <AvisoCookies />
   </head>
   <body class="landing-body">
     <slot />

@@ -1,0 +1,36 @@
+---
+// Microsoft Clarity con permiso previo: no carga nada ni pone cookies hasta que la persona acepta.
+// El conteo anónimo de Analitica.astro es independiente y sigue igual.
+---
+
+<style is:global is:inline>
+#cc-aviso{position:fixed;z-index:999999;left:16px;right:16px;bottom:16px;max-width:760px;margin:0 auto;box-sizing:border-box;background:#17160f;color:#e9e4d2;border:1px solid #4a4220;border-top:3px solid #d4af37;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.5);padding:16px 18px;font-family:'Nunito Sans',Arial,sans-serif;font-size:14px;line-height:1.55}
+#cc-aviso p{margin:0 0 12px;padding:0;text-align:justify}
+#cc-aviso a{color:#f0cd62;text-decoration:underline}
+#cc-aviso div{display:flex;gap:10px;justify-content:flex-end}
+#cc-aviso button{min-height:44px;min-width:120px;padding:0 18px;border:1px solid #d4af37;border-radius:10px;background:transparent;color:#f0cd62;font:600 14px 'Nunito Sans',Arial,sans-serif;cursor:pointer}
+#cc-pref{display:block;width:100%;min-height:44px;border:0;background:transparent;color:inherit;opacity:.8;font:13px 'Nunito Sans',Arial,sans-serif;text-decoration:underline;cursor:pointer}
+@media(max-width:480px){#cc-aviso button{flex:1;min-width:0}}
+</style>
+<script is:inline>
+(function(){
+  // Solo el sitio publicado; y quien pide «no me rastrees» ya respondió que no
+  if(!/^(www\.)?censusalert\.com$/.test(location.hostname)||navigator.doNotTrack==='1')return;
+  var K='ca_cookies', d=null, cargado=false;
+  try{ d=localStorage.getItem(K); }catch(e){}
+  var T={t:'Con su permiso, utilizamos Microsoft Clarity para conocer cómo se usa este sitio, mediante métricas de uso, mapas de calor y repeticiones de sesión. Clarity usa cookies. Si lo rechaza, no se carga. Más información en la ',l:'Política de Datos',a:'Aceptar',r:'Rechazar',p:'Preferencias de cookies',n:'Aviso de cookies'};
+  function clarityOn(){ if(cargado)return; cargado=true;
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","101ltj4h47p"); }
+  function decidir(v){ var antes=d; d=v; try{ localStorage.setItem(K,v); }catch(e){}
+    var x=document.getElementById('cc-aviso'); if(x)x.remove();
+    if(v==='si')clarityOn(); else if(antes==='si'){ if(window.clarity)window.clarity('consent',false); location.reload(); } }
+  function boton(t,f){ var b=document.createElement('button'); b.type='button'; b.textContent=t; b.onclick=f; return b; }
+  function mostrar(){ if(document.getElementById('cc-aviso'))return;
+    var x=document.createElement('section'), p=document.createElement('p'), a=document.createElement('a'), z=document.createElement('div');
+    x.id='cc-aviso'; x.setAttribute('aria-label',T.n); a.href='/tratamiento-de-datos/'; a.textContent=T.l;
+    p.append(T.t,a,'.'); z.append(boton(T.r,function(){decidir('no')}),boton(T.a,function(){decidir('si')})); x.append(p,z); document.body.appendChild(x); }
+  if(d==='si')clarityOn();
+  function listo(){ if(!d)mostrar(); var b=boton(T.p,mostrar); b.id='cc-pref'; (document.querySelector('.pie-legal')||document.querySelector('footer')||document.body).appendChild(b); }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',listo); else listo();
+})();
+</script>
